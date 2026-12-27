@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Book of Twenty</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;700&display=swap">
+<style>
+:root{--wine:#3d0a18;--deep:#24050d;--gold:#d9bd84;--champagne:#f4e8d2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at top,#6a1830,var(--wine) 45%,var(--deep)) fixed;background-color:var(--deep);color:var(--champagne);font:500 20px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;min-height:100vh}
+main{max-width:460px;margin:auto;padding:16px 16px 100px}
+h1,h2{font:400 3rem/1.15 "Pinyon Script",cursive;color:var(--gold);margin:18px 0}
+img{display:block;max-width:100%}
+button{font:700 18px "Cormorant Garamond",Georgia,serif;background:var(--champagne);color:var(--wine);border:2px solid var(--gold);border-radius:99px;padding:10px 24px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.cover{position:relative;container-type:inline-size}.cover img{width:100%;border-radius:14px}
+.on{position:absolute;left:31%;right:7%;top:14%;display:flex;flex-direction:column;align-items:center;gap:4cqw}
+.on h1{font-size:13cqw;margin:0}.on p{margin:0;font-size:5cqw}
+#clock{display:flex;gap:2cqw;width:100%}#clock div{flex:1;border:1px solid var(--gold);border-radius:10px;font-size:3.6cqw;padding:1cqw 0}#clock b{display:block;font-size:6.5cqw;font-variant-numeric:tabular-nums}
+.card{position:relative;container-type:inline-size}.card img{width:100%;border-radius:14px}
+.card div{position:absolute;left:29%;width:43%;top:45%;height:12%;color:var(--wine);display:flex;flex-direction:column;justify-content:center;line-height:1.1;font-size:4cqw}
+.card b{font:400 8.5cqw "Pinyon Script",cursive}
+.paper{background:var(--champagne);color:var(--wine);border-radius:12px;padding:26px 22px;border:6px double var(--gold);text-align:left}
+.paper p{margin:0 0 14px}.sign{font:400 2rem "Pinyon Script",cursive}
+.wish{display:block;width:100%;margin:0 0 12px;border-radius:14px;padding:16px;background:transparent;color:var(--champagne);text-transform:uppercase;letter-spacing:.2em}
+.wish span{display:block;text-transform:none;letter-spacing:0;font-weight:500;font-style:italic;margin-top:6px;visibility:hidden}
+.wish.open{background:var(--champagne);color:var(--wine)}.wish.open span{visibility:visible}
+.quote{font-size:1.4rem;color:var(--gold);font-style:italic}
+.frame{border:4px solid var(--gold);border-radius:220px 220px 14px 14px;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 65%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid var(--champagne);border-radius:4px}
+.grid img:first-child{grid-column:1/-1}
+.candle{width:34px;height:110px;margin:60px auto 24px;position:relative;border-radius:6px;background:repeating-linear-gradient(160deg,var(--champagne) 0 18px,var(--gold) 18px 26px)}
+.candle::before{content:"";position:absolute;left:6px;top:-42px;width:22px;height:38px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 0 4px,#ffb03a 9px,#e3461c);box-shadow:0 0 30px 10px #ff8a3a66}
+.candle.out::before{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#24050dee}
+.page{animation:turn .7s ease}@keyframes turn{from{opacity:0;transform:translateY(16px)}}
+.bit{position:fixed;top:-30px;pointer-events:none;color:var(--gold);animation:fall 3s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.page,.bit{animation:none}.bit{display:none}}
+</style>
+<main>
+<section class="page">
+<div class="cover"><img src="img/cover.jpg" alt="Burgundy arch framed with champagne flowers">
+<div class="on"><h1 id="title">The Book of Twenty</h1><p id="hint">Sealed until your birthday</p>
+<div id="clock" hidden><div><b id="d"></b>days</div><div><b id="h"></b>hrs</div><div><b id="m"></b>min</div><div><b id="s"></b>sec</div></div>
+<button id="open" disabled>Open</button></div></div>
+</section>
+<section class="page" hidden>
+<div class="card"><img src="img/card.jpg" alt="A gloved hand holding an embossed card"><div><span>Happy twentieth</span><b id="name">birthday</b></div></div>
+</section>
+<section class="page" hidden>
+<h2>Hello, twenty</h2><img class="frame" src="img/her-3.jpg" alt="The birthday girl smiling in a black gown">
+</section>
+<section class="page" hidden>
+<h2>A letter to my twenty-year-old self</h2>
+<div class="paper">
+<p>Dear me,</p>
+<p>As I step into my twenties, my greatest wish is for a life that feels as beautiful on the inside as I hope it will be on the outside.</p>
+<p>I wish for peace, genuine happiness, good health, growth, wisdom and the courage to become everything I’ve always dreamed of being.</p>
+<p>I hope to become a woman who is secure in herself, gentle with others and patient with the process of becoming. A woman who loves deeply but never loses herself, who knows when to hold on and when to let go, and who understands that choosing herself is never something to feel guilty about.</p>
+<p>I wish healing for my family, beautiful opportunities, academic success, financial independence and relationships that feel like home.</p>
+<p>I hope I never lose my ability to dream, to love, to laugh loudly and to find beauty in the little things.</p>
+<p>May this decade bring me closer to myself. May I experience things I once only prayed for. May I become proud of the woman I am becoming.</p>
+<p>And above all, may I never have to abandon myself to experience a beautiful life.</p>
+<p>Here’s to twenty. To becoming, blossoming and living.</p>
+<p class="sign">With love,<br>Me ♡</p>
+</div>
+</section>
+<section class="page" hidden>
+<h2>My wishes for the new year</h2><p>Tap each one to unfold it</p>
+<button class="wish">Peace<span>Over chaos.</span></button>
+<button class="wish">Growth<span>Without losing yourself.</span></button>
+<button class="wish">Happiness<span>In big and little moments.</span></button>
+<button class="wish">Wisdom<span>In your choices and responses.</span></button>
+<button class="wish">Self-love<span>Never abandoning yourself to be loved by others.</span></button>
+<p class="quote">"Twenty: the decade I choose myself, trust my journey and become."</p>
+</section>
+<section class="page" hidden>
+<h2>Her, in bloom</h2>
+<div class="grid"><img src="img/her-2.jpg" alt="In a black gown at the bar"><img src="img/her-1.jpg" alt="Looking over her shoulder"><img src="img/her-4.jpg" alt="Mirror selfie with sunglasses"><img src="img/her-5.jpg" alt="Mirror selfie at home"></div>
+</section>
+<section class="page" hidden>
+<h2>Make a wish</h2><div class="candle" id="candle"></div>
+<button id="blow">Blow out the candle</button>
+<h2 id="done" hidden>Here's to twenty ♡</h2>
+</section>
+<nav id="nav" hidden><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
+</main>
+<script>
+/* CHANGE THESE TWO LINES FOR YOUR CLIENT */
+const NAME = "Tasha";      // her name, for example "Amara"
+const BIRTHDAY = "2027-03-01";  // year-month-day, for example "2027-03-09"
+
+const $=id=>document.getElementById(id), pages=[...document.querySelectorAll(".page")];
+if(NAME){$("title").textContent="The Book of "+NAME;$("name").textContent=NAME;document.title=$("title").textContent}
+function tick(){
+  const left=location.hash==="#preview"?0:BIRTHDAY?Math.max(0,Math.ceil((new Date(BIRTHDAY+"T00:00")-Date.now())/1000)):null;
+  $("open").disabled=left!==0; $("clock").hidden=!left;
+  $("hint").textContent=left===0?"It's your day":"Sealed until your birthday";
+  if(left){$("d").textContent=Math.floor(left/86400);$("h").textContent=Math.floor(left/3600)%24;$("m").textContent=Math.floor(left/60)%60;$("s").textContent=left%60}
+}
+tick();setInterval(tick,1000);addEventListener("hashchange",tick);
+function rain(){for(let i=0;i<30;i++){const s=document.createElement("span");s.className="bit";s.textContent=["✦","❀","✧","♡"][i%4];s.style.left=Math.random()*92+"vw";s.style.animationDelay=Math.random()+"s";s.setAttribute("aria-hidden","true");document.body.append(s);setTimeout(()=>s.remove(),4500)}}
+let at=0;
+function show(n){at=n;pages.forEach((p,i)=>p.hidden=i!==n);$("nav").hidden=n===0;$("num").textContent=n+" / "+(pages.length-1);$("next").disabled=n===pages.length-1;scrollTo(0,0)}
+$("open").onclick=()=>{rain();show(1)};
+$("back").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);
+document.querySelectorAll(".wish").forEach(b=>b.onclick=()=>b.classList.add("open"));
+$("blow").onclick=()=>{$("candle").classList.add("out");$("blow").disabled=true;$("done").hidden=false;rain()};
+</script>
+</html>
